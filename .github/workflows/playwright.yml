@@ -1,9 +1,9 @@
 name: Playwright Automation CI
 
 on:
-  # Daily execution at 4:15 PM IST (10:45 UTC)
+  # Daily execution at 4:47 PM IST (11:17 UTC)
   schedule:
-    - cron: '45 10 * * *'
+    - cron: '17 11 * * *'
 
   workflow_dispatch:
 
@@ -61,7 +61,7 @@ jobs:
           to: karthick@thinktime.in, deepak@thinktime.in, nivetha@thinktime.in
           from: ${{ secrets.MAIL_FROM }}
           body: |
-            Hello Karthick,
+            Hello Team,
 
             Please find the attached daily Playwright automation report.
 
