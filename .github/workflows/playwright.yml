@@ -40,7 +40,7 @@ jobs:
 
       # Step 5: Execute automation tests
       - name: Run Playwright Tests
-        run: npx playwright test --workers=2
+        run: npx playwright test --workers=1 --reporter=html --output=test-results/
 
       # Step 6: Upload HTML report
       - name: Upload Playwright HTML Report
