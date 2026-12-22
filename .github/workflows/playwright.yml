@@ -1,9 +1,9 @@
 name: Playwright Automation CI
 
 on:
-  # Daily execution at 4:05 PM IST (10:35 UTC)
+  # Daily execution at 4:15 PM IST (10:45 UTC)
   schedule:
-    - cron: '35 10 * * *'
+    - cron: '45 10 * * *'
 
   workflow_dispatch:
 
@@ -58,7 +58,7 @@ jobs:
           username: ${{ secrets.SMTP_USERNAME }}
           password: ${{ secrets.SMTP_PASSWORD }}
           subject: "Daily Playwright Automation Report"
-          to: karthick@thinktime.in
+          to: karthick@thinktime.in, deepak@thinktime.in, nivetha@thinktime.in
           from: ${{ secrets.MAIL_FROM }}
           body: |
             Hello Karthick,
