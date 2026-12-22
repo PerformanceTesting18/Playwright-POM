@@ -1,0 +1,15 @@
+
+{
+  "name": "playwright-pom",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed",
+    "test:parallel": "npx playwright test --workers=4",
+    "test:ci": "npx playwright test --workers=2",
+    "test:report": "npx playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0"
+  }
+}
