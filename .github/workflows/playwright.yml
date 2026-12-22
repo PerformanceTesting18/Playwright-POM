@@ -1,20 +1,9 @@
-
 name: Playwright Automation CI
 
 on:
-  push:
-    branches:
-      - main
-      - master
-
-  pull_request:
-    branches:
-      - main
-      - master
-
-  # Daily execution at 4:00 PM IST (10:30 UTC)
+  # Daily execution at 4:05 PM IST (10:35 UTC)
   schedule:
-    - cron: '30 10 * * *'
+    - cron: '35 10 * * *'
 
   workflow_dispatch:
 
@@ -49,7 +38,7 @@ jobs:
 
       # 6. Prepare report ZIP for daily email
       - name: Prepare Email Report
-        if: always() && github.event_name == 'schedule'
+        if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
         run: |
           if [ -d playwright-report ]; then
             zip -r playwright-report.zip playwright-report/
@@ -60,7 +49,7 @@ jobs:
 
       # 7. Send daily report by email
       - name: Send Daily Playwright Report
-        if: always() && github.event_name == 'schedule'
+        if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
         uses: dawidd6/action-send-mail@v23
         with:
           server_address: ${{ secrets.SMTP_HOST }}
