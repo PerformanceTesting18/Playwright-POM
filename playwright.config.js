@@ -9,7 +9,7 @@ module.exports = defineConfig({
     fullyParallel: true,
 
     // Number of parallel workers
-    workers: 4,
+    workers: 1,
 
     // Timeout
     timeout: 30000,

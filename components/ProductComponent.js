@@ -20,11 +20,11 @@ class ProductComponent {
         }).click();
     }
 
-  //  getAddedButton(productName) {
-    //    return this.getProduct(productName).getByRole('button', {
-        //    name: '✔ ADDED'
-      //  });
-    //}
+    getAddedButton(productName) {
+      return this.getProduct(productName).getByRole('button', {
+           name: '✔ ADDED'
+        });
+    }
 }
 
 module.exports = { ProductComponent };
