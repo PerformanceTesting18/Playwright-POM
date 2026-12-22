@@ -1,9 +1,16 @@
+
 name: Playwright Automation CI
 
 on:
-  # Daily execution at 4:47 PM IST (11:17 UTC)
-  schedule:
-    - cron: '17 11 * * *'
+  push:
+    branches:
+      - main
+      - master
+
+  pull_request:
+    branches:
+      - main
+      - master
 
   workflow_dispatch:
 
@@ -13,68 +20,24 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Checkout repository
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      # 2. Setup Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
 
-      # 3. Install dependencies
       - name: Install Dependencies
         run: npm ci
 
-      # 4. Install Chromium
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps chromium
 
-      # 5. Run Playwright tests
       - name: Run Playwright Tests
         run: npx playwright test --workers=2
 
-      # 6. Prepare report ZIP for daily email
-      - name: Prepare Email Report
-        if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
-        run: |
-          if [ -d playwright-report ]; then
-            zip -r playwright-report.zip playwright-report/
-          else
-            echo "No HTML report was generated." > report-status.txt
-            zip playwright-report.zip report-status.txt
-          fi
-
-      # 7. Send daily report by email
-      - name: Send Daily Playwright Report
-        if: always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
-        uses: dawidd6/action-send-mail@v23
-        with:
-          server_address: ${{ secrets.SMTP_HOST }}
-          server_port: ${{ secrets.SMTP_PORT }}
-          secure: true
-          username: ${{ secrets.SMTP_USERNAME }}
-          password: ${{ secrets.SMTP_PASSWORD }}
-          subject: "Daily Playwright Automation Report"
-          to: karthick@thinktime.in, deepak@thinktime.in, nivetha@thinktime.in
-          from: ${{ secrets.MAIL_FROM }}
-          body: |
-            Hello Team,
-
-            Please find the attached daily Playwright automation report.
-
-            Repository: ${{ github.repository }}
-            Workflow: ${{ github.workflow }}
-            Run ID: ${{ github.run_id }}
-            Execution Status: ${{ job.status }}
-
-            Regards,
-            ThinkTime Technologies
-          attachments: playwright-report.zip
-
-      # 8. Upload HTML report to GitHub
       - name: Upload Playwright HTML Report
         if: always()
         uses: actions/upload-artifact@v4
@@ -84,7 +47,6 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
 
-      # 9. Upload test results
       - name: Upload Test Results
         if: always()
         uses: actions/upload-artifact@v4
