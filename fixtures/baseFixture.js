@@ -1,6 +1,6 @@
 const { test: base, expect } = require('@playwright/test');
 
-const { HomePage } = require('../pages/HomePage');
+const { HomePage } = require('../pages/Homepage');
 const { CartPage } = require('../pages/CartPage');
 const { CheckoutPage } = require('../pages/CheckoutPage');
 const { OrderPage } = require('../pages/OrderPage');
